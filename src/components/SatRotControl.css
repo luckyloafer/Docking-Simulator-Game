@@ -1,0 +1,135 @@
+.sat-ctrl {
+  position: fixed;
+  top: 50%;
+  left: 1vw;
+  transform: translateY(-50%);
+  z-index: 30;
+  pointer-events: all;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: rgba(10, 5, 0, 0.72);
+  border: 1px solid rgba(255, 160, 0, 0.25);
+  padding: 7px 14px;
+  backdrop-filter: blur(4px);
+
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  letter-spacing: 0.10em;
+  color: rgba(255, 160, 0, 0.75);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.sat-ctrl__icon {
+  font-size: 13px;
+  color: rgba(255, 160, 0, 0.45);
+}
+
+.sat-ctrl__label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 160, 0, 0.52);
+  min-width: 58px;
+}
+
+/* ── Slider ───────────────────────────────────────── */
+.sat-ctrl__track-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 160px;
+}
+
+.sat-ctrl__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    rgba(255, 165, 0, 0.72) var(--fill, 33%),
+    rgba(60, 30, 0, 0.55)   var(--fill, 33%)
+  );
+  border: none;
+}
+
+.sat-ctrl__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffaa00;
+  border: 2px solid rgba(20, 10, 0, 0.9);
+  box-shadow: 0 0 6px rgba(255, 170, 0, 0.55);
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.sat-ctrl__slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 12px rgba(255, 170, 0, 0.90);
+}
+.sat-ctrl__slider:active::-webkit-slider-thumb {
+  background: #ffdd88;
+}
+
+.sat-ctrl__slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffaa00;
+  border: 2px solid rgba(20, 10, 0, 0.9);
+  box-shadow: 0 0 6px rgba(255, 170, 0, 0.55);
+  cursor: pointer;
+}
+.sat-ctrl__slider::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(60, 30, 0, 0.55);
+}
+
+/* ── Value ─────────────────────────────────────────── */
+.sat-ctrl__value {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffaa00;
+  min-width: 34px;
+  text-align: right;
+}
+
+/* ── Key hints ─────────────────────────────────────── */
+.sat-ctrl__keys {
+  font-size: 10px;
+  color: rgba(255, 160, 0, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sat-ctrl__keys kbd {
+  display: inline-block;
+  background: rgba(255, 150, 0, 0.12);
+  border: 1px solid rgba(255, 150, 0, 0.30);
+  border-radius: 3px;
+  padding: 0px 5px;
+  font-family: inherit;
+  font-size: 10px;
+  color: #ffaa00;
+}
+
+/* ── Stopped badge ─────────────────────────────────── */
+.sat-ctrl__stopped {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #ff4040;
+  animation: sat-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes sat-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}

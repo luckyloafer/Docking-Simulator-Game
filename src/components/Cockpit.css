@@ -1,0 +1,16 @@
+.cockpit {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cockpit__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 75% at 50% 40%,
+    transparent 50%,
+    rgba(2, 6, 18, 0.88) 95%
+  );
+}

@@ -1,0 +1,172 @@
+/* ── Shared overlay screen ─────────────────────────────── */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 10, 0.88);
+  backdrop-filter: blur(6px);
+  font-family: 'Courier New', Courier, monospace;
+  color: #00ffff;
+}
+
+.screen__content {
+  max-width: 560px;
+  width: 90%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ── Eyebrow label ────────────────────────────────────── */
+.screen__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(0, 200, 220, 0.55);
+}
+.screen__eyebrow--success { color: #00ff88; }
+.screen__eyebrow--danger  { color: #ff4040; }
+
+/* ── Title ────────────────────────────────────────────── */
+.screen__title {
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  color: #00ffff;
+  text-transform: uppercase;
+}
+
+.screen__title--glow {
+  text-shadow: 0 0 30px rgba(0, 255, 200, 0.55);
+}
+
+.screen__title--red {
+  color: #ff3030;
+  text-shadow: 0 0 30px rgba(255, 50, 50, 0.4);
+}
+
+/* ── Sub text ─────────────────────────────────────────── */
+.screen__sub {
+  font-size: 13px;
+  color: rgba(0, 200, 220, 0.7);
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+/* ── Controls grid ────────────────────────────────────── */
+.screen__controls {
+  background: rgba(0, 20, 30, 0.6);
+  border: 1px solid rgba(0, 200, 220, 0.2);
+  padding: 16px 24px;
+  text-align: left;
+  width: 100%;
+}
+
+.screen__ctrl-head {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(0, 200, 220, 0.45);
+  margin-bottom: 10px;
+}
+
+.screen__ctrl-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 16px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(0, 220, 240, 0.8);
+}
+
+.key {
+  background: rgba(0, 200, 220, 0.1);
+  border: 1px solid rgba(0, 200, 220, 0.28);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #00ffff;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* ── Warning box ──────────────────────────────────────── */
+.screen__warning {
+  font-size: 11px;
+  color: rgba(255, 170, 0, 0.75);
+  border: 1px solid rgba(255, 170, 0, 0.2);
+  padding: 10px 16px;
+  background: rgba(40, 20, 0, 0.4);
+  line-height: 1.6;
+}
+
+/* ── Stats ────────────────────────────────────────────── */
+.screen__stats {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+
+.screen__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.screen__stat-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(0, 200, 220, 0.5);
+}
+
+.screen__stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #00ffff;
+  text-shadow: 0 0 12px rgba(0, 255, 240, 0.4);
+}
+
+/* ── Lose reason ──────────────────────────────────────── */
+.screen__reason {
+  font-size: 13px;
+  color: rgba(255, 100, 100, 0.85);
+  line-height: 1.7;
+  background: rgba(40, 0, 0, 0.4);
+  border: 1px solid rgba(255, 60, 60, 0.22);
+  padding: 12px 20px;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* ── Buttons ──────────────────────────────────────────── */
+.screen__btn {
+  background: transparent;
+  border: 2px solid #00ffff;
+  color: #00ffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  padding: 13px 36px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  text-transform: uppercase;
+}
+
+.screen__btn:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.35);
+}
+
+.screen__btn--danger {
+  border-color: #ff4040;
+  color: #ff4040;
+}
+.screen__btn--danger:hover {
+  background: rgba(255, 60, 60, 0.1);
+  box-shadow: 0 0 18px rgba(255, 60, 60, 0.35);
+}

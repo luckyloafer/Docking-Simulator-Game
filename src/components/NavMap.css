@@ -1,0 +1,12 @@
+.nav-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(0, 180, 220, 0.35));
+}
+
+.nav-map__canvas {
+  display: block;
+  border-radius: 50%;
+}
